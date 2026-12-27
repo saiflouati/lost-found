@@ -19,3 +19,7 @@ Both screens use the same context. `add.tsx` calls `addItem()`, which changes th
 **Question 4. How does this screen know which item to show?**
 
 The id is in the address: tapping a card opens `/item/<id>`. The hook `useLocalSearchParams()` reads that id, then `items.find(...)` looks for the item with the same id in the context.
+
+**Question 5. What changed on the card and in the counter line? What would a classmate see on an iPhone?**
+
+The card becomes paler and shows `✓ Claimed`, and the number of items still waiting goes down by one, while the total stays the same. On an iPhone, the same `<Switch>` appears as Apple's own switch: a wide rounded pill that turns green, with a white circle. React Native uses the real control of each system.
