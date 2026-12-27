@@ -25,3 +25,9 @@ With the camera, the app would get access to a sensor that can film the user, so
 TODO, from the emulator: `📍 ........, ........`
 
 The first number is the latitude (north or south of the equator) and the second is the longitude (east or west of Greenwich). That is the order used in `add.tsx`: `coords.latitude`, then `coords.longitude`.
+
+**Question 6. Which apps does the share sheet offer? Why does an item saved without a location show no map link?**
+
+TODO, from the emulator, apps offered: ........
+
+An item saved without a location has no `latitude`. The link is only drawn if `item.latitude !== undefined`, so nothing appears for that item.
