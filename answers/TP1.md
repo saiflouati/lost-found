@@ -38,3 +38,7 @@ The fields display the state (`value={title}` and `value={place}`), so emptying 
 **Question 6. Why `setItems([newItem, ...items])` and not `items.push(newItem)`?**
 
 React redraws the screen when it receives a new value through `setItems`. `push` changes the existing array without telling React, and the array is still the same object, so React sees no change and the screen is not updated. `[newItem, ...items]` creates a new array with the new item first, followed by the old ones.
+
+**Question 7. What does the screen show with an empty list? Why is it useful?**
+
+It shows `0 items reported`, the form, and the text `Nothing reported yet.` where the list would be (`ListEmptyComponent`). Without that text, the user would see a blank area and could think that the app is broken or still loading.
