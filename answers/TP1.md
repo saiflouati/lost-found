@@ -19,3 +19,7 @@ In the browser the text still shows, but the console says: `Unexpected text node
 The rule: every piece of text must be inside a `<Text>` component. A `<View>` is only a container.
 
 For the second change (`<div>` instead of `<View>`), the browser accepts it because `div` is an HTML tag, but Android has no component with that name, so the app crashes there.
+
+**Question 4. What is `keyExtractor` for? What if two items have the same id?**
+
+It gives React a unique key for each row, so that it knows which row is which when the list changes and only redraws what is needed. If two items have the same id, React warns `Encountered two children with the same key`, and rows may be duplicated, left out or updated wrongly.
