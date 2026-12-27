@@ -31,3 +31,32 @@ The first number is the latitude (north or south of the equator) and the second 
 TODO, from the emulator, apps offered: ........
 
 An item saved without a location has no `latitude`. The link is only drawn if `item.latitude !== undefined`, so nothing appears for that item.
+
+**Question 7. What does the app show instead of crashing when Location is denied? Which lines of `add.tsx` handle it?**
+
+It shows an alert, `Location access was refused.`, and the form stays usable: the item can still be saved without a position. These lines, at the start of `useMyLocation()`, handle it:
+
+```tsx
+const { status } = await Location.requestForegroundPermissionsAsync();
+if (status !== 'granted') {
+  Alert.alert('Location access was refused.');
+  return;
+}
+```
+
+The `return` stops the function before it asks for the position.
+
+## Final questions
+
+**1. What is the difference between `npx expo install` and `npm install`?**
+
+`npm install` takes the latest version of a library. `npx expo install` takes the version that matches the project's Expo SDK, which avoids incompatible native code. It uses npm for the download itself.
+
+**2. Why does the app ask for a permission before using the camera or the location?**
+
+They reveal private things: what is around the user and where the user is. Android and iOS block them until the user agrees, and the user can refuse or change their mind later in the settings. The app must therefore also work when the answer is no.
+
+**3. Name two things this app can do that a website on the same phone could not do as easily.**
+
+- Open from its own icon and show the saved reports without a connection.
+- Keep photos in its own folder on the device, for as long as the app is installed.
