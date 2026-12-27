@@ -27,3 +27,38 @@ The card becomes paler and shows `✓ Claimed`, and the number of items still wa
 **Question 6. What does the browser show for `/item/999`? Does the confirmation dialog appear in the browser?**
 
 It shows `This item does not exist (anymore).` with a link `Back to the list`, because `items.find(...)` finds nothing and the screen handles that case. The confirmation dialog does not appear in the browser: pressing Remove does nothing there, because `Alert.alert` only works on Android and iOS.
+
+## Navigation map
+
+```text
+                    +--------------------------------+
+                    |  Home  "/"  (index.tsx)        |
+                    |  context: items                |
+                    +--------------------------------+
+                      |        ^          |        ^
+        press         |        |   tap    |        |  back arrow,
+   "+ Report an item" |        |  a card  |        |  confirm Remove (router.back()),
+                      |        |          |        |  "Back to the list" (unknown id)
+                      v        |          v        |
+     +---------------------------+   +--------------------------------------+
+     |  Report  "/add" (add.tsx) |   |  Item  "/item/[id]" (item/[id].tsx)  |
+     |  context: addItem         |   |  context: items, toggleClaimed,      |
+     +---------------------------+   |           removeItem                 |
+                      |              +--------------------------------------+
+                      |
+                      +--> back to Home: Save (router.back()) or back arrow
+```
+
+## Final questions
+
+**1. Why did the list have to move from `index.tsx` into a context?**
+
+State written inside `index.tsx` belongs to that screen only. The report screen must add items and the item screen must read, change and remove them. The context keeps one list above all the screens, so they all share the same data.
+
+**2. What do the square brackets in `item/[id].tsx` mean?**
+
+They mark a dynamic part of the address. One file handles `/item/1`, `/item/2`, `/item/42` and so on, and the actual value is available under the name `id`.
+
+**3. What does `router.back()` do to the stack?**
+
+It removes the top screen from the stack, which reveals the screen just below it.
