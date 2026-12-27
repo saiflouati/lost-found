@@ -23,3 +23,7 @@ The id is in the address: tapping a card opens `/item/<id>`. The hook `useLocalS
 **Question 5. What changed on the card and in the counter line? What would a classmate see on an iPhone?**
 
 The card becomes paler and shows `✓ Claimed`, and the number of items still waiting goes down by one, while the total stays the same. On an iPhone, the same `<Switch>` appears as Apple's own switch: a wide rounded pill that turns green, with a white circle. React Native uses the real control of each system.
+
+**Question 6. What does the browser show for `/item/999`? Does the confirmation dialog appear in the browser?**
+
+It shows `This item does not exist (anymore).` with a link `Back to the list`, because `items.find(...)` finds nothing and the screen handles that case. The confirmation dialog does not appear in the browser: pressing Remove does nothing there, because `Alert.alert` only works on Android and iOS.
