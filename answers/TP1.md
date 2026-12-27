@@ -23,3 +23,18 @@ For the second change (`<div>` instead of `<View>`), the browser accepts it beca
 **Question 4. What is `keyExtractor` for? What if two items have the same id?**
 
 It gives React a unique key for each row, so that it knows which row is which when the list changes and only redraws what is needed. If two items have the same id, React warns `Encountered two children with the same key`, and rows may be duplicated, left out or updated wrongly.
+
+**Question 5. What does the counter show before and after? What happens to the two fields, and which lines cause it?**
+
+It goes from `3 items reported` to `4 items reported`. Both fields become empty again because of these two lines at the end of `addItem()`:
+
+```tsx
+setTitle('');
+setPlace('');
+```
+
+The fields display the state (`value={title}` and `value={place}`), so emptying the state empties the fields.
+
+**Question 6. Why `setItems([newItem, ...items])` and not `items.push(newItem)`?**
+
+React redraws the screen when it receives a new value through `setItems`. `push` changes the existing array without telling React, and the array is still the same object, so React sees no change and the screen is not updated. `[newItem, ...items]` creates a new array with the new item first, followed by the old ones.
