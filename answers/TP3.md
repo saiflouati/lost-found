@@ -7,3 +7,7 @@
 - `expo-image-picker`: `~58.0.10`
 - `expo-location`: `~58.0.24`
 - `@react-native-async-storage/async-storage`: `2.2.0`
+
+**Question 2. What would happen without the `loaded` check?**
+
+When the app starts, `items` is an empty array and reading the device takes a moment. Without the check, the second `useEffect` would run at once and write `[]` over the saved list before it is read. The reports could be lost at every start.
