@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 
 import { useItems } from '@/context/ItemsContext';
+import { keepPhoto } from '@/photos';
 
 type Coords = { latitude: number; longitude: number };
 
@@ -67,9 +68,15 @@ export default function AddScreen() {
 
   function save() {
     if (!canSave) return;
-    addItem({ title: title.trim(), place: place.trim(), photoUri, ...coords });
+    addItem({
+      title: title.trim(),
+      place: place.trim(),
+      photoUri: photoUri && keepPhoto(photoUri),
+      ...coords,
+    });
     router.back();
   }
+
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       <TextInput

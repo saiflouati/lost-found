@@ -60,3 +60,7 @@ They reveal private things: what is around the user and where the user is. Andro
 
 - Open from its own icon and show the saved reports without a connection.
 - Keep photos in its own folder on the device, for as long as the app is installed.
+
+## Bonus
+
+`src/photos.ts` uses `expo-file-system` to copy the chosen photo from its temporary address into the app's document folder. `save()` in `add.tsx` calls it and stores the address of the copy. In the browser there is no such folder, so the address is kept as it is.
