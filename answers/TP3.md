@@ -11,3 +11,7 @@
 **Question 2. What would happen without the `loaded` check?**
 
 When the app starts, `items` is an empty array and reading the device takes a moment. Without the check, the second `useEffect` would run at once and write `[]` over the saved list before it is read. The reports could be lost at every start.
+
+**Question 3. What does `result.canceled` contain if the gallery is closed without choosing anything?**
+
+It contains `true` (and `result.assets` is `null`). The code tests `if (!result.canceled)`, so nothing changes and the form keeps its previous photo, if there was one.
