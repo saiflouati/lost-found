@@ -62,3 +62,7 @@ They mark a dynamic part of the address. One file handles `/item/1`, `/item/2`, 
 **3. What does `router.back()` do to the stack?**
 
 It removes the top screen from the stack, which reveals the screen just below it.
+
+## Bonus
+
+A search field above the list keeps its text in `useState`. The `FlatList` receives `items.filter(...)`, which compares titles in lower case with `.toLowerCase().includes(...)`. If nothing matches, the list says so.
