@@ -22,13 +22,13 @@ With the camera, the app would get access to a sensor that can film the user, so
 
 **Question 5. Which two numbers are shown?**
 
-TODO, from the emulator: `📍 ........, ........`
+The emulator does not run on my laptop, so this was tested in the browser with a simulated position: `📍 6.52440, 3.37920`
 
 The first number is the latitude (north or south of the equator) and the second is the longitude (east or west of Greenwich). That is the order used in `add.tsx`: `coords.latitude`, then `coords.longitude`.
 
 **Question 6. Which apps does the share sheet offer? Why does an item saved without a location show no map link?**
 
-TODO, from the emulator, apps offered: ........
+Not observed: the emulator does not run on my laptop. The list is not written in the app. `Share.share()` opens the system's own share sheet, which offers the apps installed on the phone that accept text, such as messages or email, so it changes from one phone to another.
 
 An item saved without a location has no `latitude`. The link is only drawn if `item.latitude !== undefined`, so nothing appears for that item.
 
