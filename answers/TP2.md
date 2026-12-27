@@ -15,3 +15,7 @@ The counter shows `3 items reported · 2 still waiting for their owner`, because
 **Question 3. How does the home screen know about the new item?**
 
 Both screens use the same context. `add.tsx` calls `addItem()`, which changes the `items` state kept in `ItemsProvider`. The provider sits above all the screens, so React redraws every component that calls `useItems()`, including the home screen, with the new list.
+
+**Question 4. How does this screen know which item to show?**
+
+The id is in the address: tapping a card opens `/item/<id>`. The hook `useLocalSearchParams()` reads that id, then `items.find(...)` looks for the item with the same id in the context.
