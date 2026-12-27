@@ -19,3 +19,9 @@ It contains `true` (and `result.assets` is `null`). The code tests `if (!result.
 **Question 4. Why does the camera ask for permission, while the gallery picker does not?**
 
 With the camera, the app would get access to a sensor that can film the user, so the system asks first. The gallery picker is a screen of the system itself: the user picks a photo there, and the app receives only that photo. It never sees the rest of the gallery, so choosing the photo is already the permission.
+
+**Question 5. Which two numbers are shown?**
+
+TODO, from the emulator: `📍 ........, ........`
+
+The first number is the latitude (north or south of the equator) and the second is the longitude (east or west of Greenwich). That is the order used in `add.tsx`: `coords.latitude`, then `coords.longitude`.
