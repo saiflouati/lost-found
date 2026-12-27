@@ -42,3 +42,21 @@ React redraws the screen when it receives a new value through `setItems`. `push`
 **Question 7. What does the screen show with an empty list? Why is it useful?**
 
 It shows `0 items reported`, the form, and the text `Nothing reported yet.` where the list would be (`ListEmptyComponent`). Without that text, the user would see a blank area and could think that the app is broken or still loading.
+
+**Question 8. One visual difference between the emulator and the browser.**
+
+In the browser, a dark outline appears around the text field being typed in. It is added by the browser itself, and Android does not draw it.
+
+## Final questions
+
+**1. What is the difference between a prop and state?**
+
+A prop is a value given to a component by its parent, and the component cannot change it: `ItemCard` receives `title` and `place`. State is a value the component keeps itself and can change with its setter: `items` in `Index`. Changing state redraws the screen.
+
+**2. Why must every piece of text be inside `<Text>`?**
+
+React Native has no HTML: each component becomes a native Android or iOS view. Only the native text view behind `<Text>` can draw characters and use text styles such as `fontSize`. A `<View>` only handles layout, so loose text inside it causes an error.
+
+**3. What does `FlatList` do better than writing the cards one by one?**
+
+It builds the cards from an array, so the screen follows the data whatever its length. It only draws the rows on or near the screen, which keeps long lists fast. It also handles scrolling, separators and the empty message.
