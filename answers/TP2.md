@@ -11,3 +11,7 @@
 **Question 2. What do the counter line and the footer show? Where does the word in the footer come from?**
 
 The counter shows `3 items reported · 2 still waiting for their owner`, because the USB-C charger is already claimed. The footer shows `Running on android` on the emulator and `Running on web` in the browser. The word comes from `Platform.OS`, which React Native sets to the system the app is running on.
+
+**Question 3. How does the home screen know about the new item?**
+
+Both screens use the same context. `add.tsx` calls `addItem()`, which changes the `items` state kept in `ItemsProvider`. The provider sits above all the screens, so React redraws every component that calls `useItems()`, including the home screen, with the new list.
