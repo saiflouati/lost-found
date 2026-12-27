@@ -60,3 +60,7 @@ React Native has no HTML: each component becomes a native Android or iOS view. O
 **3. What does `FlatList` do better than writing the cards one by one?**
 
 It builds the cards from an array, so the screen follows the data whatever its length. It only draws the rows on or near the screen, which keeps long lists fast. It also handles scrolling, separators and the empty message.
+
+## Bonus
+
+A long press on a card removes the item. The card is wrapped in a `Pressable` with `onLongPress`, and `removeItem()` builds a new list with `items.filter(...)`. The code is in the commit "TP1-BONUS" (TP 2 later replaces it with a Remove button on the item page).
