@@ -15,3 +15,7 @@ When the app starts, `items` is an empty array and reading the device takes a mo
 **Question 3. What does `result.canceled` contain if the gallery is closed without choosing anything?**
 
 It contains `true` (and `result.assets` is `null`). The code tests `if (!result.canceled)`, so nothing changes and the form keeps its previous photo, if there was one.
+
+**Question 4. Why does the camera ask for permission, while the gallery picker does not?**
+
+With the camera, the app would get access to a sensor that can film the user, so the system asks first. The gallery picker is a screen of the system itself: the user picks a photo there, and the app receives only that photo. It never sees the rest of the gallery, so choosing the photo is already the permission.
